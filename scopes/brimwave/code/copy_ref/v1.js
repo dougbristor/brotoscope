@@ -1,7 +1,8 @@
+// SPDX-License-Identifier: MIT · (c) 2026 Doug Bristor · https://github.com/dougbristor/brotoscope
 // copy_ref / v1
 // codetree:copy_ref/v1
 //
-// A copied reference names its page (2026-10-21: "'fig 3: settings' means less than 'Page A: fig 3: settings'").
+// A copied reference names its page (Doug 2026-10-21: "'fig 3: settings' means less than 'Page A: fig 3: settings'").
 // One line, readable, then the link that reopens it:
 //   page brotoid?v=gallery “BROT: one number, four readings” : Fig 3 · the hand over every direction q can point : q 0.9·(40°, 10°)
 //   https://demo.bristorbrot.org/brotoid/?v=gallery#fig-hand

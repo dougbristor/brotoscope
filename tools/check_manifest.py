@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT · (c) 2026 Doug Bristor · https://github.com/dougbristor/brotoscope
 """Check a scope's manifest: every listed file exists with the listed sha256, no file is unlisted,
 and every relative import in the scope's JavaScript resolves to a listed file.
 Usage: python3 tools/check_manifest.py scopes/brimwave   (exit 0 = pass)"""

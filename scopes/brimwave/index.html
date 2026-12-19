@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="author" content="Doug Bristor">
+<link rel="author" href="mailto:dougbristor@gmail.com">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Brim wave scope</title>
 <style>
@@ -64,7 +66,7 @@ th:first-child, td:first-child { text-align: left; }
   <button id="copy" title="copy a reference: page, every setting (* = changed), and a link that reopens this exact view">Copy settings</button>
 </div>
 <div class="cap mono" id="copied" hidden></div>
-<p class="cap"><b>Cycles</b> sets how many turns of the sweep fit across the scope. The window is always centred on the origin, so 1 cycle shows ±180° and 2 cycles show ±360°. Each turn is the same wave: it repeats every 360°. Half a turn on, it comes back upside down, with keep and mirror swapped: lat(ψ + 180°) = −lat(ψ) (check C3: the border is a cone). Check C7 tests the stronger fact, that det J itself is odd: det J(−d) = −det J(d), compared by value, because the swap of signs already follows from C3. So the map behind must start where the window starts. When it started half a turn out, it sat upside down against the wave on even cycle counts (caught and fixed 2026-10-23).</p>
+<p class="cap"><b>Cycles</b> sets how many turns of the sweep fit across the scope. The window is always centred on the origin, so 1 cycle shows ±180° and 2 cycles show ±360°. Each turn is the same wave: it repeats every 360°. Half a turn on, it comes back upside down, with keep and mirror swapped: lat(ψ + 180°) = −lat(ψ) (check C3: the border is a cone). Check C7 tests the stronger fact, that det J itself is odd: det J(−d) = −det J(d), compared by value, because the swap of signs already follows from C3. So the map behind must start where the window starts. When it started half a turn out, it sat upside down against the wave on even cycle counts (Doug caught it, fixed 2026-10-23).</p>
 
 <div class="grid2">
   <div class="scope"><canvas id="sp"></canvas><div class="cap">The wave's harmonics. Amplitude (bars) does not depend on the origin. Phase (number) does: 0° means the harmonic peaks at the origin. From a <b>seam</b> every phase is ±90°: sines only. The wave crosses zero there, and h1 and h3 rise through it together. From a <b>fold</b> every phase is 0° or 180°: cosines only. There h1 and h3 have opposite signs and pull against each other, so the fold is only a kiss.</div></div>

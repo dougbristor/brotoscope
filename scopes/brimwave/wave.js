@@ -97,7 +97,7 @@ export function mount(canvas, settings = {}, { plant = 0, onDraw = null, observe
   function draw() { if (!alive) return; const { x, W, H, d } = fit(), o = origin(), L = 46 * d, R = 10 * d, T = 12 * d, B = 30 * d, w = W - L - R, h = H - T - B, span = 360 * S.cyc;
     const X = s => L + w * (s + span / 2) / span, Y = la => T + h * (S.yz - la) / (2 * S.yz);
     x.clearRect(0, 0, W, H);
-    // each map tile starts at the window's left edge, lon o − 180·cycles (it was o − 180: half a turn out on even cycles, 2026-10-23)
+    // each map tile starts at the window's left edge, lon o − 180·cycles (it was o − 180: half a turn out on even cycles, Doug 2026-10-23)
     if (S.map) { const img = mapImage(S.yz), sx = ((((o - 180 * S.cyc + 180) % 360) + 360) % 360) * 2; x.imageSmoothingEnabled = false; for (let c = 0; c < S.cyc; c++) x.drawImage(img, sx, 0, 720, img.height, X(-span / 2 + 360 * c), T, w / S.cyc, h); }
     x.font = `${11 * d}px ui-monospace, monospace`; x.lineWidth = 1 * d;
     for (let s = -span / 2; s <= span / 2 + 1e-9; s += 45) { x.strokeStyle = s % 180 === 0 ? css('--grid2') : css('--grid'); x.beginPath(); x.moveTo(X(s), T); x.lineTo(X(s), T + h); x.stroke();

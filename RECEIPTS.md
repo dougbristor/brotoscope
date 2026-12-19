@@ -7,6 +7,11 @@ trace the change back to its commit.
   the commit.
 - **correction**: what was claimed before, what was wrong with it, and what made someone look.
 
+## 2026-12-19 · change · attribution: name and address restored
+
+- **What:** `LICENSE` carries Doug Bristor's name and public address; added `CITATION.cff` and `.mailmap`; HTML pages name him in `<head>`; published code restores his name, which the build script had been rewriting out of comments, and gains a credit header (code identical to source).
+- **Asked:** Doug Bristor, 2026-12-19. Minded by the git seat.
+
 ## 2026-11-20 · change · the first scope: brim wave
 
 - **What:** `scopes/brimwave/` (the part, its page, a bare host, four blocks in `code/`, a generated `manifest.json`) and

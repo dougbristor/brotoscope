@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT · (c) 2026 Doug Bristor · https://github.com/dougbristor/brotoscope
 // brotoid_moments / v1
 // codetree:brotoid_moments/v1
 //
@@ -9,7 +10,7 @@
 //            r = the nearest point of G (brotoid_weft) to q = min over cone lines of |m − q|.
 //   ③ apex:  r = |q|. The skin passes through 0, where J vanishes whole.
 // And the merges (2026-10-18), where a count falls again:
-//   crossingMerge: two rims meet and become one (the loop on the ball is the rim: the docs' map 2026-10-21; named 2026-10-23), at a local FARTHEST cone line nearer q than |q| (q4 = 0.6·dir(−100°, 10°): 0.3682).
+//   crossingMerge: two rims meet and become one (the loop on the ball is the rim: the docs' map 2026-10-21; name Doug 2026-10-23), at a local FARTHEST cone line nearer q than |q| (q4 = 0.6·dir(−100°, 10°): 0.3682).
 //   weftMerge: two wefts meet and become one, their two inner umbrellas meeting and vanishing, at a peak of |m − q| along G
 //              (q3 = 0.9·dir(150°, 30°): 2.1286, so q3 has 2, 4, 6, then 4 umbrellas).
 // And a fourth kind (2026-10-19; it was asked whether a weft's switch from cross to self is a moment):
@@ -20,8 +21,8 @@
 //            random q did); q = 0.344·dir(25°, 55.2°): self wefts born 0.3379, 0.4198, 0.5481, and the last two meet at 0.5508.
 //            |x − q| is infinite on four fixed lines (the seam, the fold, lo 109.38° and 160.50°), and the samples beside them are not peaks.
 // Radii are absolute (divide by |q| for a slider that runs in units of |q|). Each moment also gives where it happens, in the ball's coordinates.
-// NAMES are parameters (the project's names: crossing (19 October; it was 'join' from 17 October), crossing cone, weft (19 October; it was 'tear'), umbrella, cross weft, self weft).
-// The fourth kind's names are placeholders in the same pattern, until it is named (identify first, then name; 2026-10-19).
+// NAMES are parameters (Doug's names: crossing (19 October; it was 'join' from 17 October), crossing cone, weft (19 October; it was 'tear'), umbrella, cross weft, self weft).
+// The fourth kind's names are placeholders in the same pattern, until Doug names it (identify first, then name; 2026-10-19).
 
 import { LINES, STEP, coneLine, midOn, switchOn } from '../brotoid_weft/v1.js';
 

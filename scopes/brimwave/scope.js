@@ -1,4 +1,5 @@
-// Brim wave scope (2026-10-23): the page around the part. Since 2026-11-20 the wave itself is ./wave.js (mount → set/state/still/destroy);
+// SPDX-License-Identifier: MIT · (c) 2026 Doug Bristor · https://github.com/dougbristor/brotoscope
+// Brim wave scope (2026-10-23, for Doug): the page around the part. Since 2026-11-20 the wave itself is ./wave.js (mount → set/state/still/destroy);
 // this file owns the URL, the controls, the captions (chip, ring text), the harmonics bars, the peaks table, the checks line and copy settings.
 // Behaviour and pixels are those of the 10-23 page (checked 11-20: every panel, 7 states incl. the 3 plants, against the pre-split page).
 import { mount, wrap, ORIGINS } from './wave.js';
@@ -20,7 +21,7 @@ function fit(cv) { const d = devicePixelRatio || 1, r = cv.getBoundingClientRect
 
 // the captions follow every draw of the wave (onDraw), as they did when draw() wrote them itself
 function captions(vp) { const S = vp.S, o = vp.origin(), oname = (ORIGINS.find(([, v]) => v === S.org) || ['lon ' + S.org])[0];
-  // every field that changes sits in a fixed-width slot, and none comes and goes, so the line neither slides nor rewraps (2026-10-23)
+  // every field that changes sits in a fixed-width slot, and none comes and goes, so the line neither slides nor rewraps (Doug 2026-10-23)
   $('chip').innerHTML = `live · B2 · origin ${slot(oname, ONAMEW, 'left')} ${slot(`${S.ph > 0 ? '+' : S.ph < 0 ? '−' : '±'} ${Math.abs(S.ph).toFixed(1)}°`, 8)} (lon ${slot(o.toFixed(1) + '°', 7)})`
     + ` · ${S.cyc} ${slot(S.cyc > 1 ? 'cycles' : 'cycle', 6, 'left')} · ring at q (${slot(S.q[0] + '°', 5)}, ${slot(S.q[1] + '°', 4)})`
     + ` · ${slot(S.ring ? `ball r ${slot(S.r.toFixed(3), 5)}, |q| ${slot(S.qm.toFixed(3), 5)}` : 'ring off', 23, 'left')} · canvas 2D, no GPU${PLANT || PLANT2 || PLANT3 ? ' · PLANT ON' : ''}`;
@@ -31,7 +32,7 @@ function ringInfo(vp) { const el = $('ringinfo'), S = vp.S; if (!S.ring) { el.te
   el.innerHTML = (G.all ? `r ${f3(S.r)} ≥ |q| ${f3(S.qm)}: the ball holds 0, so every direction meets it and the whole wave is the eye (③ and past).`
     : `ring: the directions from 0 that meet the ball, within α = asin(r / |q|) = asin(${f3(S.r)} / ${f3(S.qm)}) = ${G.al.toFixed(2)}° of q. The wave inside it (bright) is the eye seen from 0: ${G.arcs} arc${G.arcs === 1 ? '' : 's'}, one per rim loop. The ring cuts it at ${G.cuts.length} points, where each rim turns back.`)
     + `<br>moments along r: ${ms.map(([n, r]) => `${n} ${r.toFixed(5)}${r < S.r ? ' ✓' : ''}`).join(' · ')}`;
-  // the text changes length with r, and the controls sit below it: its height only ratchets up (reset on resize), so nothing below jitters (2026-10-23)
+  // the text changes length with r, and the controls sit below it: its height only ratchets up (reset on resize), so nothing below jitters (Doug 2026-10-23)
   el.style.minHeight = Math.max(parseFloat(el.style.minHeight) || 0, el.offsetHeight) + 'px'; }
 
 function drawSpectrum(vp, o) { const { x, W, H, d } = fit($('sp')), hs = vp.harmonics(o), L = 10 * d, B = 30 * d, bw = (W - 2 * L) / hs.length, top = 12 * d, Amax = Math.max(...hs.map(h => h.A));
@@ -74,7 +75,7 @@ $('qmin').onchange = e => { const v = +e.target.value; if (v > 0) { upd({ qm: Ma
 $('qin').addEventListener('change', () => checks());
 $('run').onclick = () => { vp.set({ run: !S.run }, { redraw: false }); sync(); };
 
-// copy settings (2026-10-22: every viewer needs a means to reference its settings): one copy_ref line, every setting (* = changed), then the link
+// copy settings (Doug 2026-10-22: every viewer needs a means to reference its settings): one copy_ref line, every setting (* = changed), then the link
 function settingsRef() { const D = { origin: 'i − j (fold)', phase: '0°', cycles: '2', height: '±40°', map: 'on', harmonics: 'off', names: 'on', ring: 'on', q: '(0°, 0°)', '|q|': '0.9', r: '0.6' };
   const oname = (ORIGINS.find(([, v]) => v === S.org) || ['lon ' + S.org + '°'])[0], V = { origin: oname, phase: `${S.ph}°`, cycles: String(S.cyc), height: `±${S.yz}°`,
     map: S.map ? 'on' : 'off', harmonics: S.parts ? 'on' : 'off', names: S.marks ? 'on' : 'off', ring: S.ring ? 'on' : 'off', q: `(${S.q[0]}°, ${S.q[1]}°)`, '|q|': String(f3(S.qm)), r: String(f3(S.r)) };

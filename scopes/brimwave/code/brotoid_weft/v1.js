@@ -1,5 +1,6 @@
+// SPDX-License-Identifier: MIT · (c) 2026 Doug Bristor · https://github.com/dougbristor/brotoscope
 // brotoid_weft / v1
-// codetree:brotoid_weft/v1 — (named brotoid_crossing until 19 October, then for some hours brotoid_tear: renamed the tear the weft)
+// codetree:brotoid_weft/v1 — (named brotoid_crossing until 19 October, then for some hours brotoid_tear: Doug renamed the tear the weft)
 //
 // Where the brotoid's skin passes through itself (the weft), and the umbrellas (cross-caps, Whitney umbrellas) at the ends of that line.
 // The ball is |x − q| ≤ r in B2 (x = [1, i, j] parts); its skin is the sphere squared (x ↦ x², minus q² if the caller wants it centred).
@@ -35,12 +36,12 @@
 // (lo in [0°, 180°)) give every line once, because the line through d and −d meets the meridians lo and lo + 180°.
 //
 // Jacobian from CodeT (bristor_square_jacobian, the shipped i-roll pair), never retyped here.
-// NAMES are parameters, defaulting to the project's names (crossing (19 October; it was 'join' from 17 October), crossing cone, weft (19 October; it was 'tear' from 17 October: a weft passes through the warp without cutting it, and there is no hole), umbrella.
-// The API keeps its own words (crossing()); the weft list is `wefts` and the kinds' NAMES keys crossWeft / selfWeft (2026-10-21; `tears`, crossTear, selfTear until then).
+// NAMES are parameters, defaulting to Doug's names (crossing (19 October; it was 'join' from 17 October), crossing cone, weft (19 October; it was 'tear' from 17 October: a weft passes through the warp without cutting it, and there is no hole), umbrella.
+// The API keeps its own words (crossing()); the weft list is `wefts` and the kinds' NAMES keys crossWeft / selfWeft (Doug 2026-10-21; `tears`, crossTear, selfTear until then).
 
 import { bristorSquareJacobian, SHIPPED } from '../bristor_square_jacobian/v1.js';
 
-export const NAMES = { crossing: 'weft', umbrella: 'umbrella', crossWeft: 'cross weft', selfWeft: 'self weft' };   // the two kinds: 2026-10-18; weft 10-19
+export const NAMES = { crossing: 'weft', umbrella: 'umbrella', crossWeft: 'cross weft', selfWeft: 'self weft' };   // the two kinds: Doug 2026-10-18; weft 10-19
 
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], nrm = a => Math.hypot(a[0], a[1], a[2]);
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], sc = (a, s) => [a[0] * s, a[1] * s, a[2] * s];
@@ -173,7 +174,7 @@ export function crossing(q, r, { names = NAMES, G = curveG(q), step = 0.02 * (nr
   return { kind: 'crossing', name: names.crossing, closed: false, umbrellas: umbrellasOf(S, names), runs, wefts: kinds ? weftsOf(q, r, runs, false, names) : null }; }
 
 /*
- * CROSS WEFT AND SELF WEFT (2026-10-18; 'tear' until 10-19). Each weft point is a pair x, y of ball points, one on each sheet, and each has a hand
+ * CROSS WEFT AND SELF WEFT (Doug 2026-10-18; 'tear' until 10-19). Each weft point is a pair x, y of ball points, one on each sheet, and each has a hand
  * (sign det J: +1 keeps, −1 mirrors). A cross weft is where the two hands pass through each other (x and y opposite); a self weft is where
  * one hand passes through itself (the same; `hand` says which). A stretch changes kind where x or y crosses the crossing; those switch points
  * are found exactly (det J along the weft, to 1e-12°) and shared by the two stretches either side. Each point of a run gets hx, hy;

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT · (c) 2026 Doug Bristor · https://github.com/dougbristor/brotoscope
 // bristor_square_jacobian / v1
 // codetree:bristor_square_jacobian/v1
 //
