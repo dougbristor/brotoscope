@@ -1,9 +1,14 @@
 # Brotoscope
 
-**Status: the first scope is here.** The **brim wave** scope runs in your browser (2-D canvas, no GPU needed):
-**[open it](https://dougbristor.github.io/brotoscope/scopes/brimwave/)**. It draws the border of the brotoid's map (where the
-Jacobian determinant is zero) as a wave, and marks where a ball of chosen centre and radius meets it. The rest of the
-Brotoscope is still a plan, described below; more scopes will arrive here as each one is checked.
+**Status: two scopes are here.** Both run in your browser (2-D canvas, no GPU needed):
+
+- **Brim wave: [open it](https://dougbristor.github.io/brotoscope/scopes/brimwave/)**. It draws the border of the brotoid's
+  map (where the Jacobian determinant is zero) as a wave, and marks where a ball of chosen centre and radius meets it.
+- **Island gauge: [open it](https://dougbristor.github.io/brotoscope/scopes/islandgauge/)**. Place a line beside the real axis
+  and it counts the islands of the set that the line crosses, filters them by width, and measures the period inside each.
+  Its hit ladder shows how the count changes as the line comes in towards the axis.
+
+The rest of the Brotoscope is still a plan, described below; more scopes will arrive here as each one is checked.
 
 **Website: [bristorbrot.org](https://bristorbrot.org)** · Main code: [dougbristor/bristorbrot](https://github.com/dougbristor/bristorbrot)
 (reusable algebra blocks and the simple player) · Try the player now: [bristorbrot.org/beta/viewer](https://bristorbrot.org/beta/viewer/)
@@ -15,12 +20,15 @@ Brotoscope is still a plan, described below; more scopes will arrive here as eac
   mounts the part twice and tests the interface (H1 to H6). The page's own checks C1 to C7 run in the page, and each
   has a planted fault that must make it fail. `code/` holds the four checked blocks it uses, and `manifest.json` lists
   every file with its hash.
+- **[`scopes/islandgauge/`](scopes/islandgauge/)**: one scope. `index.html` and `gauge.js` are the page; every setting is in
+  its address, so a link is the whole recipe. `code/` holds its reusable parts. `check.html` compares those parts with
+  numbers made without them (K1 to K7), and each row has a planted fault that must make it, and only it, fail.
 - **[`tools/check_manifest.py`](tools/check_manifest.py)**: `python3 tools/check_manifest.py scopes/brimwave` checks that
   every listed file is present with its hash, nothing is unlisted, and every import resolves.
 
-The blocks in `code/` come from the project's CodeT source tree. For publication their comments were rewritten to
+The brim wave's blocks in `code/` come from the project's CodeT source tree. For publication their comments were rewritten to
 remove internal references; the code is the same (the parsed syntax trees are identical, and `manifest.json` records
-both hashes).
+both hashes). The island gauge's parts are first published here.
 
 ## What it is for
 

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Doug Bristor">
+<link rel="author" href="mailto:dougbristor@gmail.com">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Island gauge: count the brot's islands on an offset line</title>
+<link rel="icon" href="data:,">
+<script src="./code/motion_sleep/v1.js"></script><!-- the page rests after 30 s without activity; button: bgd auto | on | off -->
+<!-- SPDX-License-Identifier: MIT · (c) 2026 Doug Bristor · https://github.com/dougbristor/brotoscope
+     Doug Bristor, 2026-11-29: "the offset is larger depending on the brot you are measuring - that will filter out the smaller tip brots
+     imo, I would need a tool to check as most of our tool kit is based on beta roll not k offset".
+     The square, slots ascending (x, y, z, w) = (real, i, j, k), with i·j = +j and j·i = −i (the i-roll):
+       nx = x²-y²-z²-w²+cx   ny = y(2x-z-w)+cy   nz = z(2x+y-w)+cz   nw = w(2x+y+z)+cw     bailout r² > 16
+     k and w are two names for the last slot: k in the algebra, w in graphics.
+     The view is the standard β snapshot:  p = (p.x, p.y, p.z) -> (cx, cy, cz, cw) = (p.x, sinβ·p.y, cosβ·p.y, p.z)
+     The plane shown is (p.x across, p.y up) at p.z = k|w; k|w = 0 is the three-slot set (B3). The offset line is p.y = e on that plane.
+     A line whose offset sits in one unit only (i, j or k|w) lies on a plane where the square is complex squaring (defect off); two or more = defect on.
+     brot mode: c = the mapped point, z0 = 0 (the c-set).  egg mode: c real (cx), start z = the mapped point (the egg at that c).
+     Every setting is in the address, so a link is the whole recipe. The page's code is gauge.js; the reusable parts are in code/. -->
+<style>
+  :root { --bg: #0d0f12; --panel: #161a20; --line: #2a313b; --ink: #e9e6df; --subtle: #9aa3ad; --ember: #ffb347; --cool: #9ecbff; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.4 system-ui, sans-serif; }
+  .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; gap: 1rem; padding: .8rem 1rem; height: 100vh; }
+  .left { display: flex; flex-direction: column; gap: .5rem; min-height: 0; }
+  h1 { font-size: 1.25rem; margin: 0; } .quiet { color: var(--subtle); font-size: .85rem; }
+  canvas { display: block; width: 100%; background: var(--panel); border: 1px solid var(--line); border-radius: .5rem; }
+  #plane, #ladder { cursor: crosshair; touch-action: none; flex: 1; min-height: 0; object-fit: contain; }
+  [hidden] { display: none !important; }
+  td.hit { color: var(--ember); font-weight: 800; } td.mono { font-family: ui-monospace, monospace; }
+  #ltab { font-size: .74rem; } #ltab td, #ltab th { white-space: nowrap; padding: .1rem .2rem; }
+  .code { font-size: .85rem; padding: .3rem .5rem; border: 1px solid var(--ember); border-radius: .4rem; color: var(--ink); }
+  .side { display: flex; flex-direction: column; gap: .55rem; overflow-y: auto; }
+  .count { font: 800 3rem/1 system-ui; color: var(--ember); font-variant-numeric: tabular-nums; }
+  .count small { display: block; font-size: .8rem; letter-spacing: .08em; color: var(--subtle); font-weight: 600; margin-top: .2rem; }
+  label { display: grid; grid-template-columns: 6.2rem 1fr 4.6rem; gap: .4rem; align-items: center; font-size: .85rem; }
+  label output { font-variant-numeric: tabular-nums; text-align: right; color: var(--ink); }
+  input[type=range] { width: 100%; accent-color: #ffb347; }
+  .row { display: flex; flex-wrap: wrap; gap: .3rem; }
+  button { font: inherit; font-size: .8rem; padding: .25rem .55rem; border-radius: .4rem; border: 1px solid var(--line); background: #1f252d; color: var(--ink); cursor: pointer; }
+  button[aria-pressed="true"] { border-color: var(--ember); color: var(--ember); }
+  .defect { font-size: .85rem; padding: .3rem .5rem; border-radius: .4rem; border: 1px solid var(--line); }
+  .defect.on { border-color: var(--ember); color: var(--ember); } .defect.off { color: var(--cool); }
+  table { border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: .8rem; width: 100%; }
+  td, th { padding: .1rem .3rem; text-align: right; border-bottom: 1px solid var(--line); } th { color: var(--subtle); font-weight: 600; }
+  td.sw { color: var(--ember); font-weight: 800; }
+  .sec { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--subtle); margin-top: .3rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="left">
+    <h1>Island gauge <span class="quiet">· click the plane to place the offset line · wheel zooms · drag pans</span></h1>
+    <canvas id="plane" width="1100" height="520" aria-label="the plane through the real axis and the offset direction"></canvas>
+    <canvas id="ladder" width="1100" height="520" hidden aria-label="the hit ladder: one row per offset, far from the axis at the top, near it at the bottom"></canvas>
+    <canvas id="bar" width="1100" height="70" aria-label="the islands along the offset line"></canvas>
+    <div class="quiet" id="status">…</div>
+  </div>
+  <div class="side">
+    <div class="row" id="views"><button data-view="plane">plane</button><button data-view="ladder">hit ladder</button></div>
+    <div id="lside" hidden>
+      <div class="sec">the hit ladder</div>
+      <div class="code" id="lcode">…</div>
+      <label>top e (far) <input id="emax" type="range" min="-3" max="0" step="0.01"><output id="emaxo"></output></label>
+      <label>bottom e (near) <input id="emin" type="range" min="-5" max="-1" step="0.01"><output id="emino"></output></label>
+      <label>rows <input id="rows" type="range" min="12" max="96" step="1"><output id="rowso"></output></label>
+      <label id="pmaxrow">nuclei up to period <input id="pmax" type="range" min="1" max="10" step="1"><output id="pmaxo"></output></label>
+      <table id="ltab"><tr><th>#</th><th>mark</th><th>x</th><th>first hit</th><th>trunk</th><th>sparks</th></tr></table>
+      <p class="quiet">Each row is the offset line at that e: light where it hits the set (stays), dark where it misses. Top = far from the axis, bottom = near it.
+        The marks: <b id="lwhat">…</b>. A mark's trunk is solid where its own point stays, faint where it escapes. The dot is its first hit coming down from the top;
+        the bar is where its trunk starts (it stays on every row below). Hits above the bar are sparks: the hits do not only grow as e shrinks.
+        Both are refined between rows. Click a row to move the gauge's line there.</p>
+    </div>
+    <div class="count"><span id="n">–</span><small>ISLANDS ON THE LINE (WIDER THAN THE FILTER)</small></div>
+    <div class="quiet" id="nall"></div>
+    <div class="defect" id="defect"></div>
+    <div class="sec">what is measured</div>
+    <div class="row" id="modes"><button data-mode="brot">brot (c-set, z₀ = 0)</button><button data-mode="egg">egg (start z, at real c)</button></div>
+    <label id="cxrow">c (egg) <input id="cx" type="range" min="-2" max="0.25" step="0.0001"><output id="cxo"></output></label>
+    <div class="row" id="cpre"></div>
+    <div class="sec">the snapshot: θ roll in B3 (k|w 0), β roll in 4D</div>
+    <label><span id="rolln">θ roll</span> <input id="beta" type="range" min="0" max="360" step="1"><output id="betao"></output></label>
+    <label>k|w (p.z) <input id="kw" type="range" min="-0.3" max="0.3" step="0.0005"><output id="kwo"></output></label>
+    <div class="row" id="dpre"></div>
+    <div class="sec">the gauge</div>
+    <button id="flip" title="mirror the line to the other side of the axis">± flip</button>
+    <label>offset e (p.y) <input id="e" type="range" min="-5" max="-0.5" step="0.01"><output id="eo"></output></label>
+    <label>filter: wider than <input id="minw" type="range" min="-5" max="-1" step="0.01"><output id="minwo"></output></label>
+    <label>iterations <input id="it" type="range" min="50" max="1000" step="10"><output id="ito"></output></label>
+    <div class="row"><button id="home">whole view</button><button id="fitline">frame the islands</button></div>
+    <div class="sec">islands that pass the filter (widest first)</div>
+    <table id="tab"><tr><th>#</th><th>from x</th><th>to x</th><th>width</th><th id="swh">swing</th></tr></table>
+    <p class="quiet">Swing = the period inside the island, measured at 9 points across it (up to 64). Bulbs that touch can join into one island, so it may list more than one, left to right. A dash means no repeat was found. Paint: the plane's colour is escape time, and dark means it stays.</p>
+  </div>
+</div>
+<script type="module" src="./gauge.js"></script>
+</body>
+</html>

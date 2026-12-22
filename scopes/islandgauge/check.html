@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Doug Bristor">
+<link rel="author" href="mailto:dougbristor@gmail.com">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Island gauge checks</title>
+<!-- SPDX-License-Identifier: MIT · (c) 2026 Doug Bristor · https://github.com/dougbristor/brotoscope -->
+<style>
+body { margin: 0; background: #0d0f12; color: #e9e6df; font: 14px/1.5 system-ui, sans-serif; }
+main { max-width: 1000px; margin: 0 auto; padding: 14px 16px 40px; }
+a { color: #9ecbff; } .ok { color: #9dff3f; } .bad { color: #ff5a1f; font-weight: 600; } #out { font-family: ui-monospace, monospace; font-size: 12.5px; }
+</style>
+</head>
+<body>
+<main>
+<h1 style="font-size:18px">Island gauge: the parts against outside numbers</h1>
+<p style="color:#9aa3ad">Each row compares a part in code/ with numbers made without it: the algebra's rule table, plain complex squaring, or a separate numpy run.
+Each deliberate fault must make its own row fail and no other: <span id="plants"></span>.</p>
+<div id="out">working …</div>
+</main>
+<script type="module" src="./check.js"></script>
+</body>
+</html>

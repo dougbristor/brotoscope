@@ -1,0 +1,58 @@
+{
+  "scope": "islandgauge",
+  "author": "Doug Bristor",
+  "generated": "2026-12-22",
+  "source_page_sha256": "2d689cdd2092e9f555c280ca926c47601a4da340ec399e18bba3c6a3419dc2f1",
+  "files": {
+    "check.html": "178b5f70aebfe0c51161aefc816f61ca1a2f07a5f08aa956b6a247026c3c13c1",
+    "check.js": "92aafa85ece361047438847d748eec8da8caf7c42f4f52bab62744bdfeb3923f",
+    "code/beta_snapshot/v1.js": "8ff0c6251a17a5afb752be0cac62287f0922419fc1dd6f77dcf18da26b0337e4",
+    "code/bristor4_orbit/v1.js": "f1abaaacd121210cd844196553fa7be8e6260ef35dd1ee8eb0ae7ea6931fea5a",
+    "code/chunk_rows/v1.js": "b01ffbc63b96f15a180a2f128ec6775968092d64826bb76d3b144828848fa049",
+    "code/hit_ladder/v1.js": "54b331f53ab298e7375e967fc110e122f9de436dcb0e2076a762893e3e62508a",
+    "code/line_runs/v1.js": "648c7aa52d62e09dd1e7cbf7be8bcca477f6d261366cd8e36d32f1cd03fb5fcc",
+    "code/motion_sleep/v1.js": "20b79bdd2a206790b3cb0ef579f1c49c409993dd3ab51e5ef464eab1fb2ac6d4",
+    "code/real_nuclei/v1.js": "9d880cab94f430bd020c1132d528a12160ec463a665a1e9f38a76737ea96629d",
+    "gauge.js": "ce3a588d87ec52efdeb6f1e2bef18264a00214bf372e5d053bcfb87e160afe05",
+    "index.html": "b5e815d4f672542ee36e2775e240a8dd5b539aae6ea810b9a53a1a54ed56e40f",
+    "scope.json": "b6775f8f321a231f87b58ae95b3b559532b955e762759d1a0ac6d801a4ffb65a"
+  },
+  "blocks": {
+    "beta_snapshot": {
+      "path": "code/beta_snapshot/v1.js",
+      "published_sha256": "8ff0c6251a17a5afb752be0cac62287f0922419fc1dd6f77dcf18da26b0337e4",
+      "note": "first published here; split out of the island gauge page"
+    },
+    "bristor4_orbit": {
+      "path": "code/bristor4_orbit/v1.js",
+      "published_sha256": "f1abaaacd121210cd844196553fa7be8e6260ef35dd1ee8eb0ae7ea6931fea5a",
+      "note": "first published here; split out of the island gauge page"
+    },
+    "chunk_rows": {
+      "path": "code/chunk_rows/v1.js",
+      "published_sha256": "b01ffbc63b96f15a180a2f128ec6775968092d64826bb76d3b144828848fa049",
+      "note": "first published here; split out of the island gauge page"
+    },
+    "hit_ladder": {
+      "path": "code/hit_ladder/v1.js",
+      "published_sha256": "54b331f53ab298e7375e967fc110e122f9de436dcb0e2076a762893e3e62508a",
+      "note": "first published here; split out of the island gauge page"
+    },
+    "line_runs": {
+      "path": "code/line_runs/v1.js",
+      "published_sha256": "648c7aa52d62e09dd1e7cbf7be8bcca477f6d261366cd8e36d32f1cd03fb5fcc",
+      "note": "first published here; split out of the island gauge page"
+    },
+    "motion_sleep": {
+      "path": "code/motion_sleep/v1.js",
+      "published_sha256": "20b79bdd2a206790b3cb0ef579f1c49c409993dd3ab51e5ef464eab1fb2ac6d4",
+      "note": "comments rewritten for publication; the code is AST-identical to the source file",
+      "source_sha256": "38bcd2c11dfd5a227539a64bfe42a93433e8e5b3ad7f3474c723ac424c1c98ef"
+    },
+    "real_nuclei": {
+      "path": "code/real_nuclei/v1.js",
+      "published_sha256": "9d880cab94f430bd020c1132d528a12160ec463a665a1e9f38a76737ea96629d",
+      "note": "first published here; split out of the island gauge page"
+    }
+  }
+}

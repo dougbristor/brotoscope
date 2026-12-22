@@ -7,6 +7,18 @@ trace the change back to its commit.
   the commit.
 - **correction**: what was claimed before, what was wrong with it, and what made someone look.
 
+## 2026-12-22 · change · second scope: island gauge
+
+- **What:** `scopes/islandgauge/` (the page, its code, seven parts in `code/`, a check page, a generated `manifest.json`).
+  The root page now lists both scopes instead of going straight to the brim wave.
+- **Asked:** Doug Bristor, 2026-11-29. Minded by the git seat.
+- **Checked by:** in a headless browser. `check.html`: K1 to K7 pass, and each of its seven planted faults fails its own row and no other.
+  Against the single-file page it was split from, on ten addresses: same results, same text, identical canvas pixels (moving
+  the line by 1% is caught). The earlier page's own checks, run on this copy: gauge 4/4, hit ladder 16/16 with its four
+  planted faults. `motion_sleep` has the same syntax tree as its source file.
+- **Not checked here:** Chromium only. "Stays" is a finite test at the stated number of steps, not a proof of membership, and an
+  island narrower than the sample step can be missed.
+
 ## 2026-12-19 · change · attribution: name and address restored
 
 - **What:** `LICENSE` carries Doug Bristor's name and public address; added `CITATION.cff` and `.mailmap`; HTML pages name him in `<head>`; published code restores his name, which the build script had been rewriting out of comments, and gains a credit header (code identical to source).

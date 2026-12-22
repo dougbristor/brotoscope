@@ -1,0 +1,21 @@
+{
+  "id": "islandgauge",
+  "title": "Island gauge",
+  "owner": "Doug Bristor",
+  "status": "public v0",
+  "render": "cpu-2d",
+  "algebra": "B3 and four slots",
+  "page": "index.html",
+  "settings": ["mode", "cx", "theta", "beta", "kw", "e", "minw", "it", "n", "x0", "x1", "h", "lx0", "lx1", "view", "emax", "emin", "rows", "pmax"],
+  "views": [
+    { "id": "plane", "title": "the plane and the offset line", "address": "?mode=brot&beta=0&kw=0&e=0.01" },
+    { "id": "ladder", "title": "the hit ladder", "address": "?view=ladder&mode=egg&cx=-1.3862&beta=0&kw=0&e=0.01&emax=0.2&emin=0.003&rows=40" }
+  ],
+  "checks": {
+    "page": "check.html",
+    "rows": "K1-K7",
+    "pass": "window.__check.pass === true",
+    "plants": { "?plant=jroll": "only K1 fails", "?plant=coarse": "only K2 fails", "?plant=oneunit": "only K3 fails", "?plant=nosign": "only K4 fails", "?plant=bottomup": "only K5 fails", "?plant=nocyc": "only K6 fails", "?plant=onlyi": "only K7 fails" }
+  },
+  "blocks": ["bristor4_orbit", "beta_snapshot", "line_runs", "hit_ladder", "real_nuclei", "chunk_rows", "motion_sleep"]
+}
