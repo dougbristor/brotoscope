@@ -1,0 +1,2 @@
+# Lines and files the project's publish check would stop, each with the reason why it is fine. Read by that check.
+.gitignore | deny:internal marker:.relay/ | the line keeps that folder out of the repository
