@@ -7,6 +7,18 @@ trace the change back to its commit.
   the commit.
 - **correction**: what was claimed before, what was wrong with it, and what made someone look.
 
+## 2026-12-23 · correction · island gauge on phones
+
+- **Before:** the page kept its two columns at every width. At 390 px the plane was 15 px wide and the text lay on the controls, so
+  the page could not be used on a phone.
+- **Now:** below 800 px it is one column, with the plane and the hit ladder at their own shape and the controls under them. New: a
+  link to the other scopes. The page's code is unchanged.
+- **What made someone look:** the check before it went on bristorbrot.org. The checks of 2026-12-22 never opened it at phone width.
+- **Checked by:** in a headless browser at 360, 390, 768 and 800 px: full-width plane, controls below it, nothing cut off, a tap moves
+  the line. The earlier page fails at all four. At 1024 and 1440 px the columns are as before. Same results and canvas pixels as
+  the source page on ten addresses, and `check.html` K1 to K7 pass.
+- **Not fixed:** on a phone the small labels inside the pictures are too small to read, and there is no pinch zoom. No real phone was tried.
+
 ## 2026-12-22 · change · second scope: island gauge
 
 - **What:** `scopes/islandgauge/` (the page, its code, seven parts in `code/`, a check page, a generated `manifest.json`).

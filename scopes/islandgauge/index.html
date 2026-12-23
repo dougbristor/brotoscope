@@ -47,6 +47,13 @@
   td, th { padding: .1rem .3rem; text-align: right; border-bottom: 1px solid var(--line); } th { color: var(--subtle); font-weight: 600; }
   td.sw { color: var(--ember); font-weight: 800; }
   .sec { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--subtle); margin-top: .3rem; }
+  a { color: var(--cool); }
+  @media (max-width: 50rem) {
+    .wrap { grid-template-columns: minmax(0, 1fr); height: auto; padding: .8rem; }
+    .left { min-width: 0; } #plane, #ladder { flex: none; height: auto; }
+    .side { overflow: visible; min-width: 0; padding-bottom: 3rem; }
+    #lside { overflow-x: auto; }
+  }
 </style>
 </head>
 <body>
@@ -57,6 +64,7 @@
     <canvas id="ladder" width="1100" height="520" hidden aria-label="the hit ladder: one row per offset, far from the axis at the top, near it at the bottom"></canvas>
     <canvas id="bar" width="1100" height="70" aria-label="the islands along the offset line"></canvas>
     <div class="quiet" id="status">…</div>
+    <div class="quiet"><a href="https://bristorbrot.org/scopes/">All scopes</a> on bristorbrot.org</div>
   </div>
   <div class="side">
     <div class="row" id="views"><button data-view="plane">plane</button><button data-view="ladder">hit ladder</button></div>
