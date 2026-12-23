@@ -34,6 +34,10 @@ const swing = (px, ps, d) => { const p = S.mode === 'brot' ? period4(0, 0, 0, 0,
 const plane = document.getElementById('plane'), pg = plane.getContext('2d');
 const bar = document.getElementById('bar'), bg = bar.getContext('2d');
 const PW = plane.width, PH = plane.height;
+// narrow screens (as the page's CSS): a caption goes into the text line under its canvas instead of into the picture
+const NARROW = matchMedia('(max-width: 50rem)');
+const caption = (ctx, id, text, x, y) => { document.getElementById(id).textContent = text; if (!NARROW.matches) ctx.fillText(text, x, y); };
+NARROW.addEventListener('change', () => gauge());
 const xOf = i => S.x0 + (S.x1 - S.x0) * i / (PW - 1), sOf = j => S.h - 2 * S.h * j / (PH - 1);
 const iOf = x => (x - S.x0) / (S.x1 - S.x0) * (PW - 1), jOf = s => (S.h - s) / (2 * S.h) * (PH - 1);
 let img = null, stopPlane = null;
@@ -56,7 +60,7 @@ function drawPlane() {
   pg.strokeStyle = '#ffb347'; pg.lineWidth = 4;
   for (const r of islands) if (r.pass) { pg.beginPath(); pg.moveTo(iOf(r.a), y); pg.lineTo(Math.max(iOf(r.b), iOf(r.a) + 1.5), y); pg.stroke(); }
   pg.lineWidth = 1; pg.fillStyle = '#9aa3ad'; pg.font = '13px system-ui';
-  pg.fillText(`x ${S.x0.toFixed(4)} … ${S.x1.toFixed(4)}   ·   p.y ±${S.h.toPrecision(3)} (${S.kw ? 'β' : 'θ'} ${S.beta}°) at k|w ${S.kw}   ·   dashed = the real axis   ·   amber = the offset line, thick where an island passes`, 8, PH - 8);
+  caption(pg, 'pcap', `x ${S.x0.toFixed(4)} … ${S.x1.toFixed(4)}   ·   p.y ±${S.h.toPrecision(3)} (${S.kw ? 'β' : 'θ'} ${S.beta}°) at k|w ${S.kw}   ·   dashed = the real axis   ·   amber = the offset line, thick where an island passes`, 8, PH - 8);
 }
 
 // ---- the gauge: sample the offset line, find islands, filter, measure each one's swing ----
@@ -85,8 +89,8 @@ function drawBar(a, b) {
   bg.fillStyle = '#161a20'; bg.fillRect(0, 0, W, H);
   bg.fillStyle = '#2a313b'; bg.fillRect(10, 30, W - 20, 10);
   for (const r of islands) { bg.fillStyle = r.pass ? '#ffb347' : 'rgba(158,203,255,.5)'; bg.fillRect(X(r.a), r.pass ? 24 : 32, Math.max(1.5, X(r.b) - X(r.a)), r.pass ? 22 : 6); }
-  bg.fillStyle = '#9aa3ad'; bg.font = '12px system-ui'; bg.fillText(`the offset line at e = ${S.e.toPrecision(3)}: amber = islands wider than ${S.minw.toPrecision(2)}, blue = filtered out`, 10, 15);
-  bg.fillText(a.toFixed(4), 10, H - 6); bg.textAlign = 'right'; bg.fillText(b.toFixed(4), W - 10, H - 6); bg.textAlign = 'left';
+  bg.fillStyle = '#9aa3ad'; bg.font = '12px system-ui'; caption(bg, 'bcap', `the offset line at e = ${S.e.toPrecision(3)}: amber = islands wider than ${S.minw.toPrecision(2)}, blue = filtered out`, 10, 15);
+  if (NARROW.matches) bg.font = '22px system-ui'; bg.fillText(a.toFixed(4), 10, H - 6); bg.textAlign = 'right'; bg.fillText(b.toFixed(4), W - 10, H - 6); bg.textAlign = 'left';
 }
 
 // ---- the hit ladder ----
@@ -150,7 +154,7 @@ function drawLadder() {
     if (m.first != null) { const y = m.top ? TOP + 4 : yOfE(m.first);
       lg.beginPath(); lg.arc(X, y, 4.5, 0, 2 * Math.PI); lg.fillStyle = '#ffb347'; lg.fill(); lg.strokeStyle = '#0d0f12'; lg.lineWidth = 1.5; lg.stroke(); } });
   lg.fillStyle = '#9aa3ad'; lg.font = '12px system-ui';
-  lg.fillText(`x ${L.a.toFixed(4)} … ${L.b.toFixed(4)}  ·  ${S.mode}${S.mode === 'egg' ? ' c ' + S.cx : ''}  ·  ${S.kw ? 'β' : 'θ'} ${S.beta}° k|w ${S.kw}  ·  ${S.it} its, ${S.n} samples a row  ·  light = hits, amber trunk = the mark's point stays, dot = first hit`, LG, H - 7);
+  caption(lg, 'lcap', `x ${L.a.toFixed(4)} … ${L.b.toFixed(4)}  ·  ${S.mode}${S.mode === 'egg' ? ' c ' + S.cx : ''}  ·  ${S.kw ? 'β' : 'θ'} ${S.beta}° k|w ${S.kw}  ·  ${S.it} its, ${S.n} samples a row  ·  light = hits, amber trunk = the mark's point stays, dot = first hit`, LG, H - 7);
 }
 function ladderTable() {
   const tab = $('ltab'); while (tab.rows.length > 1) tab.deleteRow(1);
@@ -246,5 +250,35 @@ ladder.addEventListener('pointerup', ev => { if (!ldrag) return; const [i, j] = 
   const r = rowAt(j); if (r >= 0 && r < L.es.length) { S.e = L.es[r]; update(); } });
 ladder.addEventListener('wheel', ev => { ev.preventDefault(); const [i] = lat(ev), f = ev.deltaY > 0 ? 1.25 : 0.8, x = xAtCol(Math.min(LG + NC, Math.max(LG, i)));
   S.x0 = x + (S.x0 - x) * f; S.x1 = x + (S.x1 - x) * f; S.h *= f; S.lx0 = S.lx1 = null; update(); }, { passive: false });
+// two fingers: pinch zooms about the fingers' midpoint (plane: x and p.y, as the wheel does; ladder: x). One finger and the mouse work as before:
+// these listeners run first (capture) and keep a pinch's pointer events from the one-finger handlers above.
+function pinch(cv, pos, start, move, end) {
+  const pts = new Map(); let p0 = null, eat = false;
+  const two = () => { const [a, b] = [...pts.values()]; return [(a[0] + b[0]) / 2, Math.max(10, Math.hypot(a[0] - b[0], a[1] - b[1]))]; };
+  cv.addEventListener('pointerdown', ev => { pts.set(ev.pointerId, pos(ev));
+    if (pts.size === 2) { const [m, d] = two(); p0 = { m, d }; eat = true; cv.setPointerCapture(ev.pointerId); start(m); }
+    if (eat) ev.stopImmediatePropagation(); }, true);
+  cv.addEventListener('pointermove', ev => { if (!pts.has(ev.pointerId)) return; pts.set(ev.pointerId, pos(ev));
+    if (p0 && pts.size === 2) move(p0.m, p0.d / two()[1]);
+    if (eat) ev.stopImmediatePropagation(); }, true);
+  const up = ev => { if (!pts.delete(ev.pointerId)) return;
+    if (p0 && pts.size < 2) { p0 = null; end(); }
+    if (eat) { ev.stopImmediatePropagation(); if (!pts.size) eat = false; } };
+  cv.addEventListener('pointerup', up, true); cv.addEventListener('pointercancel', up, true);
+}
+const snap = document.createElement('canvas'); snap.width = PW; snap.height = PH;
+const grab = cv => { const g = snap.getContext('2d'); g.clearRect(0, 0, PW, PH); g.drawImage(cv, 0, 0); };
+const zoomAbout = (z, f) => { S.x0 = z.x + (z.x0 - z.x) * f; S.x1 = z.x + (z.x1 - z.x) * f; S.h = z.h * f; S.lx0 = S.lx1 = null; };
+let z0 = null;
+pinch(plane, at, m => { drag = null; z0 = { x: xOf(m), x0: S.x0, x1: S.x1, h: S.h }; grab(plane); },
+  (m, f) => { zoomAbout(z0, f); sync();
+    pg.fillStyle = '#161a20'; pg.fillRect(0, 0, PW, PH); pg.drawImage(snap, m - m / f, (PH - 1) / 2 * (1 - 1 / f), PW / f, PH / f); },
+  () => update());
+pinch(ladder, lat, m => { ldrag = null; z0 = { c: Math.min(NC, Math.max(0, m - LG)), x0: S.x0, x1: S.x1, h: S.h }; z0.x = xAtCol(LG + z0.c); grab(ladder); },
+  (m, f) => { zoomAbout(z0, f); const c = z0.c;
+    lg.save(); lg.beginPath(); lg.rect(LG, 0, NC, PH); lg.clip(); lg.fillStyle = '#161a20'; lg.fillRect(LG, 0, NC, PH);
+    lg.drawImage(snap, LG, 0, NC, PH, LG + c - c / f, 0, NC / f, PH); lg.restore();
+    $('status').textContent = `zoom ×${(1 / f).toFixed(2)}: lift to redraw`; },
+  () => update());
 window.__gauge = { S, gauge, renderPlane, planeReady: false, result: null, lineRuns, L, NC, LG, TOP, RH, colOf, fmtE, fmtX };
 update(true);

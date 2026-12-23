@@ -7,6 +7,21 @@ trace the change back to its commit.
   the commit.
 - **correction**: what was claimed before, what was wrong with it, and what made someone look.
 
+## 2026-12-23 · change · island gauge: pinch zoom, readable captions, description
+
+- **What:** on a touch screen two fingers now zoom, about their midpoint: the plane in x and p.y, as the wheel does; the hit ladder in x.
+  One finger and the mouse work as before. Below 800 px the long captions inside the pictures (the plane's, the ladder's and the bar's)
+  are also written as text under each canvas, where they can be read; above 800 px the pictures are unchanged. The page and the
+  root page have a description line.
+- **Asked:** Doug Bristor. The two gaps were named in the correction below. Minded by the git seat.
+- **Checked by:** in a headless browser with touch at 390 px: fingers moving apart from 60 to 120 px halve the view and the point
+  between them stays put, moving together doubles it, and the ladder halves in x. The line does not move during any of them. One finger still pans
+  and taps. The captions show under the canvas in use and hide with it. At 1440 px no caption line, the wheel zooms by 0.8, and a click places the
+  line. The previous page fails the six new rows and passes the four unchanged ones. At 1024 and 1440 px the layout is the same as before to the pixel. Same results and canvas pixels as
+  the source page on ten addresses (moving the line by 1% is caught); `check.html` K1 to K7 pass, each planted fault caught; the manifest checker passes.
+- **Not fixed:** the small labels inside the hit ladder (e values, mark names) stay small on a phone; the table under it lists them all.
+  No real phone was tried; the pinch was sent as touch events in Chromium.
+
 ## 2026-12-23 · correction · island gauge on phones
 
 - **Before:** the page kept its two columns at every width. At 390 px the plane was 15 px wide and the text lay on the controls, so

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="author" content="Doug Bristor">
 <link rel="author" href="mailto:dougbristor@gmail.com">
+<meta name="description" content="Count the brot's islands on a line beside the real axis: a plane to place the line, a gauge of the islands it crosses, and a hit ladder over many offsets. Every setting is in the address, so a link is the whole recipe.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Island gauge: count the brot's islands on an offset line</title>
 <link rel="icon" href="data:,">
@@ -48,7 +49,9 @@
   td.sw { color: var(--ember); font-weight: 800; }
   .sec { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--subtle); margin-top: .3rem; }
   a { color: var(--cool); }
+  .cap { display: none; font-size: .78rem; margin: .15rem 0 .35rem; }
   @media (max-width: 50rem) {
+    .cap { display: block; } #plane[hidden] + .cap, #ladder[hidden] + .cap { display: none; }
     .wrap { grid-template-columns: minmax(0, 1fr); height: auto; padding: .8rem; }
     .left { min-width: 0; } #plane, #ladder { flex: none; height: auto; }
     .side { overflow: visible; min-width: 0; padding-bottom: 3rem; }
@@ -59,10 +62,13 @@
 <body>
 <div class="wrap">
   <div class="left">
-    <h1>Island gauge <span class="quiet">· click the plane to place the offset line · wheel zooms · drag pans</span></h1>
+    <h1>Island gauge <span class="quiet">· click the plane to place the offset line · wheel or pinch zooms · drag pans</span></h1>
     <canvas id="plane" width="1100" height="520" aria-label="the plane through the real axis and the offset direction"></canvas>
+    <div class="quiet cap" id="pcap"></div>
     <canvas id="ladder" width="1100" height="520" hidden aria-label="the hit ladder: one row per offset, far from the axis at the top, near it at the bottom"></canvas>
+    <div class="quiet cap" id="lcap"></div>
     <canvas id="bar" width="1100" height="70" aria-label="the islands along the offset line"></canvas>
+    <div class="quiet cap" id="bcap"></div>
     <div class="quiet" id="status">…</div>
     <div class="quiet"><a href="https://bristorbrot.org/scopes/">All scopes</a> on bristorbrot.org</div>
   </div>
