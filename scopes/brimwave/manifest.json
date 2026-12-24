@@ -5,17 +5,17 @@
     "code/bristor_square_jacobian/v1.js": "c55e87d287e1dc15669c128f4328cc6bd82e2394ba54415d9abcfc79a2f9566e",
     "code/brotoid_moments/v1.js": "388d75c9c0cdf7d755f3151d600eecad605bd8ef057193e61cc1285df7cc0598",
     "code/brotoid_weft/v1.js": "f7c11716aea21d8ffa6f6f0b83b87046ba9d4558722e9384db6635203818349b",
-    "code/copy_ref/v1.js": "b56d7a0aad4ffa990f88b3aa77f50abeaa72c51b83dda46fd92634194c4d5fe9",
+    "code/copy_ref/v1.js": "863d3292d5327a31961b4d620ae1d98fd128e6c5f838dbd3157d3e2657afba80",
     "host.html": "0073e8c9ec6b5d460bd525ba8790bebddd1252bd2b36643842b7aa62d97e0acd",
-    "index.html": "46ac2e68a9062d5f0c95d4ad45bfa35cb8985d71254c3b5d0d47d42b2a369cda",
+    "index.html": "9447d659c1fbce87cc3f55a18e00cc2f77ec1bd6ead65fe48be2e45d5097f0e2",
     "scope.js": "cf0a0c217ec2d506d61b9b990347fde52ca9d76456644a8353d69893af90c6cb",
     "scope.json": "5fb2a751d4f81d88ef2e4d371607aec6e552a8e0ae90a0fedf6a227d8567f5b4",
-    "wave.js": "58e87807ea276a40940823f26353903354c0da03afb6c360c59c4b20b122f789"
+    "wave.js": "852f83e4e96da3b4ec3dd4ea98c8f57b80448277ef644bf1611e93d9df0778d7"
   },
   "blocks": {
     "brotoid_weft": {
       "path": "code/brotoid_weft/v1.js",
-      "source_sha256": "19d3de85880fcf4c03e9215ea59a780e22eae82f20aefcdcaf4daca571c890a0",
+      "source_sha256": "07a117515f081bf6a934d679d6f48ccbcf3b235da3cd2d29bd445bb39b58c42b",
       "published_sha256": "f7c11716aea21d8ffa6f6f0b83b87046ba9d4558722e9384db6635203818349b",
       "note": "comments rewritten for publication; the code is AST-identical to the source block"
     },
@@ -33,8 +33,8 @@
     },
     "copy_ref": {
       "path": "code/copy_ref/v1.js",
-      "source_sha256": "5246a2f4fcd6f3cb8b31302c6de8f753b4c7dcba01750342c18e526288ba7eb8",
-      "published_sha256": "b56d7a0aad4ffa990f88b3aa77f50abeaa72c51b83dda46fd92634194c4d5fe9",
+      "source_sha256": "bc5243a79e7914117e917a51dc09e3fbe021535ef8e1bc9849f1d1d863833b0a",
+      "published_sha256": "863d3292d5327a31961b4d620ae1d98fd128e6c5f838dbd3157d3e2657afba80",
       "note": "comments rewritten for publication; the code is AST-identical to the source block"
     }
   }

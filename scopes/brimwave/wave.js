@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT  (c) 2026 Doug Bristor, bristorbrot.org — attribution requested, not required
+// SPDX-License-Identifier: MIT  (c) 2026 Doug Bristor, bristorbrot.org · https://github.com/dougbristor/brotoscope — attribution requested, not required
 // The brim wave, as a part (2026-11-20; the scope since 10-23). the brotoid page's Fig 3 map border (det J = 0, one latitude per longitude)
 // drawn as a wave over the sweep, with a movable phase origin (default the fold, i − j) so it can be read like a carrier. det J and dirOf are
 // brotoid_weft's; nothing re-derived here. Canvas 2D, CPU only, no GPU.
